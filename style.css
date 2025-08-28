@@ -1,0 +1,562 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: hotpink;
+    color: white;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background: #ff69b4cc;
+}
+
+.btn-alt {
+    background: transparent;
+    border: 2px solid hotpink;
+    color: hotpink;
+}
+
+.btn-alt:hover {
+    background: hotpink;
+    color: white;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 20px;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: hotpink;
+    text-align: center;
+}
+
+.logo span {
+    font-size: 0.7rem;
+    font-weight: normal;
+    color: hotpink;
+    display: block;
+}
+
+.nav-links {
+    display: none; /* Hidden by default on small screens */
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+}
+
+.nav-links.active {
+    display: flex;
+}
+
+.nav-links a {
+    color: white;
+    margin: 10px 0;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: hotpink;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.search-icon img {
+    width: 20px;
+    height: 20px;
+    filter: invert(1); /* Makes icon white */
+    transition: filter 0.3s;
+}
+
+.search-icon:hover img {
+    filter: invert(1) sepia(1) saturate(5) hue-rotate(300deg); /* Hotpink effect */
+}
+
+.nav-btn {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+}
+
+/* Hamburger Menu */
+.hamburger {
+    display: block;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.hamburger span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: white;
+    margin: 5px 0;
+    transition: all 0.3s;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Hero Section */
+.hero {
+    min-height: calc(100vh - 60px);
+    background: url('img/vibrant-fashion-textile-pattern-collection-display-generative-ai.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    margin-top: 60px; /* Account for fixed navbar */
+}
+
+.overlay {
+    background: rgba(0,0,0,0.5);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.hero h1 {
+    font-size: 1.8rem;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* About Section */
+.about {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.about-images {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.about-images img {
+    width: 120px;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.about-images img:hover {
+    transform: scale(1.1);
+}
+
+.about-text {
+    text-align: center;
+    max-width: 100%;
+    margin-top: 20px;
+}
+
+.about-text h1 {
+    font-size: 1.5rem;
+    color: hotpink;
+}
+
+.about-text h2 {
+    font-size: 1.2rem;
+    margin: 10px 0;
+}
+
+.about-text p {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/* Services Section */
+.services {
+    min-height: auto;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.services h2 {
+    font-size: 1.5rem;
+    color: hotpink;
+    margin-bottom: 20px;
+}
+
+.cards {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.card {
+    background: #f0f0f0;
+    width: 100%;
+    max-width: 280px;
+    padding: 15px;
+    border-radius: 10px;
+    transition: all 0.3s;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    color: hotpink;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 0.9rem;
+    color: #555;
+    flex-grow: 1;
+}
+
+.card a {
+    color: hotpink;
+    font-weight: bold;
+}
+
+.card:hover {
+    background: black;
+    color: white;
+    transform: translateY(-10px);
+}
+
+.card:hover a {
+    color: white;
+}
+
+/* Pricing Section */
+.pricing {
+    min-height: auto;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.pricing h2 {
+    font-size: 1.5rem;
+    color: hotpink;
+    margin-bottom: 20px;
+}
+
+.price-cards {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.price-card {
+    background: #f0f0f0;
+    width: 100%;
+    max-width: 300px;
+    padding: 15px;
+    border-radius: 10px;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.price-card h3 {
+    font-size: 1.2rem;
+    color: hotpink;
+}
+
+.price {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: hotpink;
+    margin: 10px 0;
+}
+
+.price-card p {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.price-card:hover {
+    background: black;
+    color: white;
+    transform: translateY(-10px);
+}
+
+.price-card:hover .price {
+    color: white;
+}
+
+.price-card .btn {
+    align-self: flex-start;
+}
+
+/* Footer Section */
+.footer {
+    background: #222;
+    color: white;
+    padding: 30px 15px;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.footer-col {
+    text-align: center;
+}
+
+.footer h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.footer h3 span {
+    font-size: 0.8rem;
+    color: hotpink;
+}
+
+.footer h4 {
+    font-size: 1.1rem;
+    color: hotpink;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    font-size: 0.85rem;
+    margin: 5px 0;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 50px);
+    gap: 5px;
+    justify-content: center;
+}
+
+.gallery img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 5px;
+    transition: transform 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.1);
+}
+
+.social a img {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+    filter: invert(1);
+    transition: filter 0.3s;
+}
+
+.social a:hover img {
+    filter: invert(1) sepia(1) saturate(5) hue-rotate(300deg);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    margin-top: 20px;
+    font-size: 0.8rem;
+}
+
+/* Tablet and Larger (min-width: 768px) */
+@media (min-width: 768px) {
+    .navbar {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 15px 40px;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .logo span {
+        font-size: 0.8rem;
+    }
+
+    .hamburger {
+        display: none;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-direction: row;
+        width: auto;
+    }
+
+    .nav-links a {
+        margin: 0 15px;
+        font-size: 1rem;
+    }
+
+    .nav-right {
+        margin-top: 0;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .btn-group {
+        flex-direction: row;
+        gap: 20px;
+    }
+
+    .about {
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 2rem;
+    }
+
+    .about-images img {
+        width: 150px;
+    }
+
+    .about-text {
+        max-width: 500px;
+        text-align: left;
+        margin-top: 0;
+    }
+
+    .about-text h1 {
+        font-size: 2rem;
+    }
+
+    .about-text h2 {
+        font-size: 1.5rem;
+    }
+
+    .services h2 {
+        font-size: 2rem;
+    }
+
+    .cards {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .pricing h2 {
+        font-size: 2rem;
+    }
+
+    .price-cards {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .footer-content {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .footer-col {
+        flex: 1 1 200px;
+        text-align: left;
+    }
+
+    .gallery {
+        justify-content: flex-start;
+    }
+}
+
+/* Desktop and Larger (min-width: 1200px) */
+@media (min-width: 1200px) {
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+
+    .about-images img {
+        width: 180px;
+    }
+
+    .about-text h1 {
+        font-size: 2.5rem;
+    }
+
+    .about-text h2 {
+        font-size: 1.8rem;
+    }
+
+    .services h2 {
+        font-size: 2.5rem;
+    }
+
+    .card {
+        max-width: 280px;
+    }
+
+    .pricing h2 {
+        font-size: 2.5rem;
+    }
+
+    .price-card {
+        max-width: 300px;
+    }
+
+    .footer h3 {
+        font-size: 1.5rem;
+    }
+
+    .footer h4 {
+        font-size: 1.2rem;
+    }
+}
